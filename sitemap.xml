@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://novamind-official.github.io/Phraortes/</loc></url>
-  <url><loc>https://novamind-official.github.io/Phraortes/compare.html</loc></url>
-  <url><loc>https://novamind-official.github.io/Phraortes/pricing.html</loc></url>
-  <url><loc>https://novamind-official.github.io/Phraortes/learn.html</loc></url>
-  <url><loc>https://novamind-official.github.io/Phraortes/learn-balance-chemical-equations.html</loc></url>
-  <url><loc>https://novamind-official.github.io/Phraortes/learn-rc-time-constant.html</loc></url>
-  <url><loc>https://novamind-official.github.io/Phraortes/learn-projectile-launch-angle.html</loc></url>
-  <url><loc>https://novamind-official.github.io/Phraortes/learn-electron-configuration.html</loc></url>
-<url><loc>https://novamind-official.github.io/Phraortes/tools.html</loc></url>
-<url><loc>https://novamind-official.github.io/Phraortes/features.html</loc></url>
-<url><loc>https://novamind-official.github.io/Phraortes/how-it-works.html</loc></url>
-<url><loc>https://novamind-official.github.io/Phraortes/story.html</loc></url>
-<url><loc>https://novamind-official.github.io/Phraortes/changelog.html</loc></url>
+<url><loc>https://novamind-official.github.io/Phraortes/agent.html</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/brand.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/changelog.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/compare.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/features.html</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/how-it-works.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/</loc><lastmod>2026-11-28</lastmod><priority>1.0</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/learn-balance-chemical-equations.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/learn-electron-configuration.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/learn-projectile-launch-angle.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/learn-rc-time-constant.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/learn.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/pricing.html</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
+<url><loc>https://novamind-official.github.io/Phraortes/tools.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
 </urlset>
