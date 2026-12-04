@@ -5,7 +5,7 @@ var GL='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="curr
 var MEGA={
  agent:{t:'Agent',hot:1,cols:[
   ['Talk to it',[['agent.html#wake','Hey Phraortes','Hands-free, by voice'],['agent.html#console','Agent console','A cockpit that opens when you call'],['agent.html#board','Voice whiteboard','Say it, watch it drawn']]],
-  ['Make it yours',[['agent.html#imagine','Image studio','3D and photo-grade images'],['agent.html#shadow','Shadow','Quiet suggestions from your habits'],['agent.html#habits','Habit Radar','Finds routines you repeat']]],
+  ['Make it yours',[['images.html','Phraortes Images','17 styles, HD, no watermark'],['agent.html#shadow','Shadow','Quiet suggestions from your habits'],['agent.html#habits','Habit Radar','Finds routines you repeat']]],
   ['Get more done',[['agent.html#premortem','Pre-Mortem','Find how a plan fails, first'],['agent.html#capture','Capture to action','Turn anything into events and tasks']]]],
   card:['agent.html','m-agent.webp','New · Keys, Shadow, Pre-Mortem','Say a word. It does the rest.']},
  features:{t:'Features',cols:[
@@ -37,7 +37,7 @@ function menuHTML(){
 function footHTML(){
  function col(t,l){return '<div><b>'+t+'</b>'+l.map(function(a){return '<a href="'+a[0]+'">'+a[1]+'</a>'}).join('')+'</div>'}
  return '<footer class="af"><div class="af-w"><div class="af-br"><a class="ab" href="index.html"><img src="https://novamind-official.github.io/icon-192.png" alt="" width="22" height="22">Phraortes</a><p>An AI that gets things done. Say it, and it happens.</p><a class="ag" href="'+APP+'">Open the app</a></div><div class="afg">'+
- col('Agent',[['agent.html#wake','Hey Phraortes'],['agent.html#console','Agent console'],['agent.html#shadow','Shadow'],['agent.html#premortem','Pre-Mortem'],['agent.html#imagine','Image studio']])+
+ col('Agent',[['agent.html#wake','Hey Phraortes'],['agent.html#console','Agent console'],['agent.html#shadow','Shadow'],['agent.html#premortem','Pre-Mortem'],['images.html','Phraortes Images']])+
  col('Product',[['features.html','Features'],['tools.html','Tools'],['how-it-works.html','How it works'],['compare.html','Compare'],['pricing.html','Pricing'],['changelog.html','Changelog']])+
  col('Learn',[['learn.html','Learn'],['learn-balance-chemical-equations.html','Balance equations'],['learn-electron-configuration.html','Electron configuration'],['learn-projectile-launch-angle.html','Projectile angle'],['learn-rc-time-constant.html','RC time constant']])+
  col('Get started',[[APP,'Open the app'],['pricing.html','Plans'],['features.html#privacy','Privacy']])+

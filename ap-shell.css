@@ -156,3 +156,23 @@ html[lang=zh] em,html[lang=zh] i{font-style:normal!important;font-family:inherit
 html[lang=zh] h1,html[lang=zh] h2,html[lang=zh] h3{font-weight:700;line-height:1.25}
 html[lang=zh] p,html[lang=zh] li{line-height:1.8}
 html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3{overflow-wrap:anywhere}
+
+/* ===== calm pass: easier on the eyes ===== */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body.ap{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:rgba(232,196,104,.32);color:#fff}
+.sub,.pg-hero .sub,.pg-copy .sub{color:#b9b3a4!important;line-height:1.58}
+.pg-card p,.pg-list li,.tl-i span,.bt p,.hc p,.cx-d{color:#b4aea0;line-height:1.62}
+.pg-card,.tl-i,.bt,.hc{border-color:rgba(255,255,255,.085)!important;transition:border-color .25s,background .25s,transform .25s}
+@media(hover:hover){.pg-card:hover,.bt:hover,.hc:hover{border-color:rgba(232,196,104,.32)!important}}
+.ey{letter-spacing:.14em;opacity:.92}
+.lk a:not(:first-child){color:#e8cf85}
+.lk.big a:first-child,.ag{box-shadow:0 6px 22px -8px rgba(232,196,104,.5)!important}
+.pg-hero,.h3-ov{text-wrap:balance}
+h1,h2{text-wrap:balance}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #E8C468;outline-offset:3px;border-radius:8px}
+.pg-sec+.pg-sec{border-top:1px solid rgba(255,255,255,.04)}
+.pg-tabs button{min-height:40px}
+.anl a,.anl button,.amenu a{min-height:44px}
+@media(max-width:600px){.pg-hero h1{font-size:clamp(34px,10vw,44px)}.pg-sec{padding-left:2px;padding-right:2px}.pg-card{padding:18px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
