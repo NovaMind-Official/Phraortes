@@ -169,3 +169,14 @@
 .pg-faq{display:grid;gap:10px;margin-top:18px;max-width:720px}.pg-faq details{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.02)}.pg-faq summary{cursor:pointer;font-weight:600;list-style:none}.pg-faq summary::-webkit-details-marker{display:none}.pg-faq summary::after{content:"+";float:right;color:#E8C468}.pg-faq details[open] summary::after{content:"–"}.pg-faq p{margin:10px 0 0;color:#b8ae96;line-height:1.6}
 @media(max-width:600px){.im-sg{grid-template-columns:1fr 1fr!important;gap:10px!important}.im-sty{padding:10px!important}.im-sty h3{font-size:15px!important}.im-sty p{font-size:12.5px!important;line-height:1.45!important}.im-sw{height:64px!important;margin-bottom:9px!important}}
 .im-sg{margin-top:22px}
+
+/* ===== v28: legal ===== */
+.lg-doc{max-width:720px;margin:0 auto;padding:0 20px}
+.lg-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.lg-nav a{padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#e9e4d6;text-decoration:none;font:500 13px "Inter Tight",sans-serif}
+.lg-nav a:hover{border-color:rgba(232,196,104,.5);color:#E8C468}
+.lg-s{padding:22px 0;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:72px}
+.lg-s h2{font:600 24px/1.15 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0 0 12px;color:#f5f2ea}
+.lg-s p,.lg-s li{font:400 15.5px/1.7 "Inter Tight",sans-serif;color:#b9b3a4;margin:0 0 12px}
+.lg-s p b{color:#f1ede2;font-weight:600}.lg-s ul{padding-inline-start:20px;margin:0 0 12px}
+.lg-s a{color:#E8C468}

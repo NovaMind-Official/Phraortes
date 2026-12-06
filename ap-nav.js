@@ -20,28 +20,30 @@ var MEGA={
   card:['tools.html#graphs','m-graph.webp','Graphs, alive','Drag a curve, read the roots.']}
 };
 var PLAIN=[['how-it-works.html','How it works'],['pricing.html','Pricing'],['learn.html','Learn']];
+function logo(){return '<img src="https://novamind-official.github.io/icon-192.png" alt="" width="22" height="22">'}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function megaHTML(k){var m=MEGA[k];return '<div class="mega" id="mega-'+k+'" role="region" aria-label="'+m.t+'"><div class="mg">'+m.cols.map(function(c){return '<div class="mc"><b>'+c[0]+'</b>'+c[1].map(function(a){return '<a href="'+a[0]+'">'+a[1]+'<small>'+a[2]+'</small></a>'}).join('')+'</div>'}).join('')+'<a class="mp" href="'+m.card[0]+'"><img src="'+m.card[1]+'" alt="" width="560" height="420" loading="lazy" decoding="async"><b>'+m.card[2]+'</b><span>'+m.card[3]+'</span></a></div></div>'}
-function langSel(){return '<label class="lgs">'+GL+'<select id="lgsel" aria-label="Language"><option value="en">English</option><option value="fa">فارسی</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="sv">Svenska</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="zh">中文</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="uz">Oʻzbekcha</option></select><svg class="lgc" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></label>'}
+function langSel(w){return '<label class="lgs">'+GL+'<select '+(w?'class="lgsx" data-w="'+w+'"':'id="lgsel"')+' aria-label="Language"><option value="en">English</option><option value="fa">فارسی</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="sv">Svenska</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="zh">中文</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="uz">Oʻzbekcha</option></select><svg class="lgc" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></label>'}
 function headerHTML(){
- return '<header class="an" id="an"><div class="an-in"><a class="ab" href="index.html"><img src="https://novamind-official.github.io/icon-192.png" alt="" width="22" height="22">Phraortes</a>'+
+ return '<header class="an" id="an"><div class="an-in"><a class="ab" href="index.html">'+logo()+'<span>Phraortes</span></a>'+
  '<nav class="anl" aria-label="Main"><button class="anb hot" type="button" data-mega="agent" aria-expanded="false" aria-controls="mega-agent"><i class="hd"></i>Agent</button><a href="how-it-works.html">How it works</a><button class="anb" type="button" data-mega="features" aria-expanded="false" aria-controls="mega-features">Features</button><button class="anb" type="button" data-mega="tools" aria-expanded="false" aria-controls="mega-tools">Tools</button><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a></nav>'+
- '<a class="ag" href="'+APP+'">Try free</a><button class="abg" id="abg" type="button" aria-label="Menu" aria-expanded="false"><i></i></button></div>'+
+ '<div class="an-lg">'+langSel('hd')+'</div><a class="ag" href="'+APP+'">Try free</a><button class="abg" id="abg" type="button" aria-label="Menu" aria-expanded="false"><i></i></button></div>'+
  megaHTML('agent')+megaHTML('features')+megaHTML('tools')+'</header>';
 }
 function menuHTML(){
  function grp(k){var m=MEGA[k];return '<div class="am-g"><button class="am-h'+(m.hot?' hot':'')+'" type="button" aria-expanded="false">'+(m.hot?'<i class="hd"></i>':'')+m.t+'<s></s></button><div class="am-s"><div>'+m.cols.map(function(c){return c[1].map(function(a){return '<a href="'+a[0]+'">'+a[1]+'<small>'+a[2]+'</small></a>'}).join('')}).join('')+'</div></div></div>'}
  return '<div class="amenu" id="amenu">'+grp('agent')+'<a class="am-l" href="how-it-works.html">How it works</a>'+grp('features')+grp('tools')+'<a class="am-l" href="pricing.html">Pricing</a><a class="am-l" href="learn.html">Learn</a><a class="am-l" href="compare.html">Compare</a><a class="am-l" href="changelog.html">Changelog</a>'+
- '<div class="am-b"><a class="am-cta" href="'+APP+'">Try Phraortes free</a></div></div>';
+ '<a class="am-l" href="images.html">Images</a><div class="am-b"><a class="am-cta" href="'+APP+'">Try Phraortes free</a><div class="am-lg">'+langSel('mn')+'</div><p class="am-c">© '+new Date().getFullYear()+' Phraortes · <a href="legal.html">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#security">Security</a></p></div></div>';
 }
 function footHTML(){
  function col(t,l){return '<div><b>'+t+'</b>'+l.map(function(a){return '<a href="'+a[0]+'">'+a[1]+'</a>'}).join('')+'</div>'}
- return '<footer class="af"><div class="af-w"><div class="af-br"><a class="ab" href="index.html"><img src="https://novamind-official.github.io/icon-192.png" alt="" width="22" height="22">Phraortes</a><p>An AI that gets things done. Say it, and it happens.</p><a class="ag" href="'+APP+'">Open the app</a></div><div class="afg">'+
+ return '<footer class="af"><div class="af-w"><div class="af-br"><a class="ab" href="index.html">'+logo()+'<span>Phraortes</span></a><p>An AI that gets things done. Say it, and it happens.</p><a class="ag" href="'+APP+'">Open the app</a><p class="af-tm">Phraortes and its logo are trademarks of NovaMind.</p></div><div class="afg">'+
  col('Agent',[['agent.html#wake','Hey Phraortes'],['agent.html#console','Agent console'],['agent.html#shadow','Shadow'],['agent.html#premortem','Pre-Mortem'],['images.html','Phraortes Images']])+
  col('Product',[['features.html','Features'],['tools.html','Tools'],['how-it-works.html','How it works'],['compare.html','Compare'],['pricing.html','Pricing'],['changelog.html','Changelog']])+
  col('Learn',[['learn.html','Learn'],['learn-balance-chemical-equations.html','Balance equations'],['learn-electron-configuration.html','Electron configuration'],['learn-projectile-launch-angle.html','Projectile angle'],['learn-rc-time-constant.html','RC time constant']])+
- col('Get started',[[APP,'Open the app'],['pricing.html','Plans'],['features.html#privacy','Privacy']])+
- '</div></div><div class="af-b"><span>© Phraortes. Built entirely from a phone.</span><div class="af-r">'+langSel()+'<a href="#" id="af-top">Back to top</a></div></div></footer>';
+ col('Get started',[[APP,'Open the app'],['pricing.html','Plans'],['brand.html','Brand']])+
+ col('Legal',[['legal.html','Privacy'],['legal.html#terms','Terms'],['legal.html#security','Security'],['legal.html#copyright','Copyright']])+
+ '</div></div><div class="af-b"><span>© '+new Date().getFullYear()+' Phraortes. All rights reserved. Built entirely from a phone.</span><div class="af-r">'+langSel()+'<a href="#" id="af-top">Back to top</a></div></div></footer>';
 }
 /* ---- build ---- */
 (function(){
@@ -52,7 +54,8 @@ function footHTML(){
 })();
 /* ---- language (native select) ---- */
 (function(){
- document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='lgsel'&&window.PHR_I18N)PHR_I18N.set(t.value)});
+ document.addEventListener('change',function(e){var t=e.target;if(t&&(t.id==='lgsel'||t.classList.contains('lgsx'))){if(window.PHR_I18N)PHR_I18N.set(t.value);[].forEach.call(document.querySelectorAll('.lgs select'),function(x){x.value=t.value})}});
+ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('lgsx')){var f=document.getElementById('lgsel');if(f)t.value=f.value}});
 
 })();
 /* ---- header behaviour ---- */
@@ -62,7 +65,7 @@ bs.forEach(function(b){mg[b.dataset.mega]=document.getElementById('mega-'+b.data
 function shut(){clearTimeout(t);bs.forEach(function(b){b.setAttribute('aria-expanded','false');mg[b.dataset.mega].classList.remove('on')});if(dim)dim.classList.remove('on');cur=null}
 function open(b){clearTimeout(t);if(cur===b)return;bs.forEach(function(x){var o=x===b;x.setAttribute('aria-expanded',o);mg[x.dataset.mega].classList.toggle('on',o)});dim&&dim.classList.add('on');cur=b}
 bs.forEach(function(b){
- b.addEventListener('click',function(e){e.stopPropagation();cur===b?shut():open(b)});
+ b.addEventListener('click',function(e){e.stopPropagation();if(cur===b&&!matchMedia('(hover:hover)').matches)shut();else open(b)});
  b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)open(b)});
 });
 an.addEventListener('mouseleave',function(){if(matchMedia('(hover:hover)').matches)t=setTimeout(shut,160)});
