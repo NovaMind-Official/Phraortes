@@ -1,9 +1,6 @@
 /* Phraortes journey: neural cosmos -> data city. Palette ties to the site gold (#E8C468). */
-.jr{position:relative;height:620vh;background:#04050f;color:#f5f2ea}
+.jr{position:relative;height:760vh;background:#05040f;color:#f5f2ea}
 .jr-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
-.jr-sky{position:absolute;left:50%;top:0;max-width:none;height:auto;will-change:transform;transform:translate3d(-50%,0,0)}
-.jr-cn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.jr-far,.jr-near{position:absolute;left:50%;max-width:none;height:auto;will-change:transform;pointer-events:none}
 .jr-sh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 50%,transparent 55%,rgba(2,2,10,.55) 100%)}
 .jr-ch{position:absolute;inset:0;display:grid;align-content:end;padding:0 22px max(11svh,56px);opacity:0;visibility:hidden;will-change:opacity,transform}
 .jr-tx{max-width:520px;position:relative;z-index:2}
@@ -61,7 +58,7 @@
 /* reduced motion / no JS: stacked, static */
 .jr.flat{height:auto}
 .jr.flat .jr-st{position:relative;height:auto;overflow:visible;background:linear-gradient(#05061a,#1a1650 40%,#7a3a8c 75%,#e0708a)}
-.jr.flat .jr-sky,.jr.flat .jr-cn,.jr.flat .jr-far,.jr.flat .jr-near,.jr.flat .jr-rail,.jr.flat .jr-hint{display:none}
+.jr.flat .jr-p,.jr.flat .jr-lt,.jr.flat .jr-rail,.jr.flat .jr-hint{display:none}
 .jr.flat .jr-ch{position:relative;opacity:1;visibility:visible;display:block;padding:64px 22px}
 .jr.flat .jr-vz{position:relative;inset:auto;margin-top:24px;display:flex;height:auto}
 .jr.flat .jr-ck div,.jr.flat .jr-code div,.jr.flat .jr-tl div{opacity:1;transform:none}
@@ -69,3 +66,12 @@
 @media(prefers-reduced-motion:reduce){.jr-pr .jr-in span::after{animation:none}}
 
 .jr-sc{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(4,5,18,0) 30%,rgba(4,5,18,.78) 100%)}
+
+/* v2: real photographs as scroll-driven scenes */
+.jr-p{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none;will-change:transform,opacity;opacity:0;transform-origin:50% 50%;backface-visibility:hidden}
+.jr-p[data-i="1"]{opacity:1}
+.jr-lt{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(60% 50% at 50% 55%,rgba(255,214,150,.55),rgba(255,170,120,.18) 45%,transparent 70%)}
+.jr-sh{background:radial-gradient(130% 90% at 50% 45%,transparent 50%,rgba(3,2,12,.6) 100%)}
+.jr-sc{background:linear-gradient(180deg,rgba(5,4,18,.35) 0%,rgba(5,4,18,0) 22%,rgba(5,4,18,.55) 58%,rgba(5,4,18,.88) 100%)}
+@media(min-width:860px){.jr-sc{background:linear-gradient(90deg,rgba(5,4,18,.82) 0%,rgba(5,4,18,.5) 42%,rgba(5,4,18,.12) 70%,rgba(5,4,18,.35) 100%)}}
+.jr.flat .jr-st{background:#0a0820}
