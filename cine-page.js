@@ -10,12 +10,9 @@
   var rm = W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches; if (rm) return;
   var host = D.querySelector('.pg-hero,.pr-hero,.lm-hero'); if (!host) return;
   if (host.closest('[data-theme=light]') || host.getAttribute('data-theme') === 'light') return;
-  var THEMES = {
-    agent: ['AGENT', ['coin', 'ring', 'atom']], features: ['FEATURES', ['coin', 'cube', 'atom']], pricing: ['PRICING', ['coin', 'coin', 'ring']],
-    'how-it-works': ['HOW', ['ring', 'atom', 'cube']], images: ['IMAGES', ['pearl', 'disc', 'ring']], compare: ['COMPARE', ['cube', 'coin', 'disc']],
-    learn: ['LEARN', ['atom', 'ring', 'disc']], changelog: ['NEW', ['disc', 'coin', 'cube']], brand: ['BRAND', ['ring', 'coin', 'pearl']], legal: ['', []]
-  };
-  var T = THEMES[file] || ['', ['coin', 'ring', 'atom']]; if (!T[1].length) return;
+  var THEMES = {};
+
+  var T = THEMES[file]; if (!T) return;
   var cs = D.createElement('style');
   cs.textContent = '.cp{position:relative;overflow:hidden;isolation:isolate}.cp-w{position:absolute;inset:0;z-index:0;pointer-events:none}.cp-w canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease .15s}.cp-ok .cp-w canvas{opacity:1}' +
     '.cp-b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0}.cp-b span{display:block;white-space:nowrap;font:800 min(30vw,24vh)/.84 "Inter Tight",-apple-system,sans-serif;letter-spacing:-.05em;color:rgba(245,242,234,.05);-webkit-text-stroke:1.5px rgba(245,242,234,.22);text-transform:uppercase;will-change:transform}' +
