@@ -116,4 +116,4 @@ if(Math.abs(d)>6)y0=y;},{passive:true})},{passive:true});
 an.addEventListener('click',function(e){if(e.target===an&&an.classList.contains('mo')){var b=document.getElementById('abg');b&&b.click()}});
 })();
 })();
-(function(){try{var m=document.createElement('script');m.src='ap-motion.js?v=2';m.defer=true;document.head.appendChild(m);var n=document.createElement('script');n.src='ap-story.js?v=5';n.defer=true;document.head.appendChild(n)}catch(e){}})();
+(function(){try{var m=document.createElement('script');m.src='ap-motion.js?v=2';m.defer=true;document.head.appendChild(m);var n=document.createElement('script');n.src='ap-story.js?v=6';n.defer=true;document.head.appendChild(n);var q=document.createElement('script');q.src='cine-page.js?v=1';q.defer=true;document.head.appendChild(q)}catch(e){}})();
