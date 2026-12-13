@@ -16,6 +16,12 @@
 
   /* ================= liquid ink ================= */
   function ink(host, rgb) {
+    var tries = 0; (function go() {
+      if (W.APLiquid) { var ok = false; try { ok = !/[?&]noliquid/.test(location.search) && W.APLiquid(host, { rgb: rgb }) } catch (e) { } if (!ok) inkOld(host, rgb) }
+      else if (tries++ < 30) setTimeout(go, 80); else inkOld(host, rgb)
+    })()
+  }
+  function inkOld(host, rgb) {
     css('.fx-ink{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;filter:blur(.8px)}.fx-ink-h>*:not(.fx-ink){position:relative;z-index:2}.fx-ink-h{position:relative;overflow:hidden}');
     host.classList.add('fx-ink-h');
     var cv = D.createElement('canvas'); cv.className = 'fx-ink'; cv.setAttribute('aria-hidden', 'true'); host.insertBefore(cv, host.firstChild);
@@ -110,53 +116,98 @@
     W.addEventListener('resize', function () { built = '' });
   }
 
-  /* ================= climber (pricing): one climber scales the wall, going up and over a second person ================= */
+  /* ================= climber (pricing): two real-proportioned people on a climbing wall; one climbs up and over the other ================= */
   function climber(stage) {
-    css('.fx-cl{position:fixed;right:0;top:0;width:170px;height:100%;z-index:40;pointer-events:none;opacity:0;transition:opacity .5s}.fx-cl.on{opacity:1}@media(max-width:560px){.fx-cl{width:120px}}');
+    css('.fx-cl{position:fixed;right:0;top:0;width:230px;height:100%;z-index:40;pointer-events:none;opacity:0;transition:opacity .5s}.fx-cl.on{opacity:1}@media(max-width:560px){.fx-cl{width:176px}}');
     var cv = D.createElement('canvas'); cv.className = 'fx-cl'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv);
     var ctx = cv.getContext('2d'), dpr = Math.min(W.devicePixelRatio || 1, 2), w = 0, h = 0;
     function size() { w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0) }
     size(); W.addEventListener('resize', size);
     var sp = 0;
-    function limb(ax, ay, tx, ty, l1, l2, dir) {
-      var dx = tx - ax, dy = ty - ay, d = Math.min(Math.hypot(dx, dy), l1 + l2 - .5), a = Math.atan2(dy, dx), c = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), k = Math.acos(clamp(c, -1, 1)) * dir;
-      return [ax + Math.cos(a + k) * l1, ay + Math.sin(a + k) * l1, ax + Math.cos(a) * d, ay + Math.sin(a) * d];
+    /* two-bone IK; `bendToward` = +1 puts the middle joint on the +x side (knees toward the wall), -1 on the -x side (elbows away) */
+    function ik(ax, ay, tx, ty, l1, l2, bend) {
+      var dx = tx - ax, dy = ty - ay, d = Math.min(Math.hypot(dx, dy), l1 + l2 - .01), a = Math.atan2(dy, dx), c = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), k = Math.acos(c);
+      var j1 = [ax + Math.cos(a + k) * l1, ay + Math.sin(a + k) * l1], j2 = [ax + Math.cos(a - k) * l1, ay + Math.sin(a - k) * l1];
+      var j = (bend > 0) === (j1[0] > j2[0]) ? j1 : j2; return { j: j, e: [ax + Math.cos(a) * d, ay + Math.sin(a) * d] };
     }
-    /* draws one person: shoulder/hip points, two hand targets and two foot targets */
-    function person(sh, hip, H1, H2, F1, F2, sc, col, alpha) {
-      ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      function seg(pts, wd, al) { ctx.globalAlpha = alpha * al; ctx.lineWidth = wd * sc; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke() }
-      var a1 = limb(sh[0], sh[1], H1[0], H1[1], 19 * sc, 21 * sc, -1), a2 = limb(sh[0], sh[1], H2[0], H2[1], 19 * sc, 21 * sc, -1), l1 = limb(hip[0], hip[1], F1[0], F1[1], 23 * sc, 25 * sc, -1), l2 = limb(hip[0], hip[1], F2[0], F2[1], 23 * sc, 25 * sc, -1);
-      seg([sh, [a2[0], a2[1]], [a2[2], a2[3]]], 6, .6); seg([hip, [l2[0], l2[1]], [l2[2], l2[3]]], 7, .6);
-      seg([sh, hip], 10, 1); seg([sh, [a1[0], a1[1]], [a1[2], a1[3]]], 6, 1); seg([hip, [l1[0], l1[1]], [l1[2], l1[3]]], 7, 1);
-      ctx.globalAlpha = alpha; ctx.beginPath(); ctx.arc(sh[0] - 2 * sc, sh[1] - 14 * sc, 8 * sc, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    function shade(hex, f) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, t = f < 0 ? 0 : 255, p = Math.abs(f); return 'rgb(' + Math.round((t - r) * p + r) + ',' + Math.round((t - g) * p + g) + ',' + Math.round((t - b) * p + b) + ')' }
+    /* a tapered, shaded limb segment */
+    function tube(x1, y1, x2, y2, r1, r2, col, dark) {
+      var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, rm = (r1 + r2) / 2;
+      var g = ctx.createLinearGradient(mx + nx * rm, my + ny * rm, mx - nx * rm, my - ny * rm);
+      var s = nx > 0 ? 1 : -1; /* light comes from the wall side (+x) */
+      g.addColorStop(0, shade(col, s > 0 ? .28 : -.34)); g.addColorStop(.45, col); g.addColorStop(1, shade(col, s > 0 ? -.34 : .28));
+      ctx.fillStyle = g; ctx.strokeStyle = dark ? 'rgba(0,0,0,.5)' : 'rgba(0,0,0,.32)'; ctx.lineWidth = .8;
+      ctx.beginPath(); ctx.moveTo(x1 + nx * r1, y1 + ny * r1); ctx.lineTo(x2 + nx * r2, y2 + ny * r2); ctx.arc(x2, y2, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), nx * 0 + (nx * dy - ny * dx > 0)); ctx.lineTo(x1 - nx * r1, y1 - ny * r1); ctx.arc(x1, y1, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), (nx * dy - ny * dx > 0)); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
+    function blob(x, y, rx, ry, rot, col) { var g = ctx.createRadialGradient(x + rx * .35, y - ry * .3, 1, x, y, Math.max(rx, ry)); g.addColorStop(0, shade(col, .3)); g.addColorStop(1, shade(col, -.3)); ctx.fillStyle = g; ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, 7); ctx.fill(); ctx.stroke() }
+    /* draws one person. P = {hip:[x,y], lean, hands:[h1,h2] (near,far), feet:[f1,f2], H, col:{top,pants,skin,hair,shoe}, look} */
+    function person(P) {
+      var H = P.H, c = P.col, hip = P.hip, lean = P.lean, Lt = .3 * H, dirx = -Math.sin(lean), diry = -Math.cos(lean);
+      var sh = [hip[0] + dirx * Lt, hip[1] + diry * Lt], nrm = [-diry, dirx]; /* nrm points toward the wall side */
+      var neck = [sh[0] + dirx * .045 * H, sh[1] + diry * .045 * H], hd = [neck[0] + (dirx + .22) * .085 * H + (P.look || 0) * H * .02, neck[1] + diry * .085 * H + (P.look || 0) * H * .012];
+      var legs = [], arms = [];
+      [1, 0].forEach(function (i) { var f = P.feet[i]; legs[i] = ik(hip[0] + (i ? -1 : 1) * 1.5, hip[1], f[0], f[1], .245 * H, .245 * H, 1) });
+      [1, 0].forEach(function (i) { var hd2 = P.hands[i]; arms[i] = ik(sh[0] + (i ? -1.5 : 0), sh[1] + .02 * H, hd2[0], hd2[1], .17 * H, .15 * H, -1) });
+      /* far limbs (darker) */
+      var pa = shade(c.pants, -.28), ta = shade(c.top, -.28);
+      tube(hip[0], hip[1], legs[0].j[0], legs[0].j[1], .052 * H, .04 * H, pa, 1); tube(legs[0].j[0], legs[0].j[1], legs[0].e[0], legs[0].e[1], .04 * H, .028 * H, pa, 1);
+      var ft = function (e, col) { blob(e[0] + .035 * H, e[1] + .012 * H, .058 * H, .028 * H, 0, col) };
+      ft(legs[0].e, shade(c.shoe, -.25));
+      tube(sh[0], sh[1], arms[0].j[0], arms[0].j[1], .034 * H, .028 * H, ta, 1); tube(arms[0].j[0], arms[0].j[1], arms[0].e[0], arms[0].e[1], .028 * H, .021 * H, ta, 1); blob(arms[0].e[0], arms[0].e[1], .024 * H, .024 * H, 0, shade(c.skin, -.25));
+      /* torso */
+      var T = function (t, k) { return [sh[0] + (hip[0] - sh[0]) * t + nrm[0] * k * H, sh[1] + (hip[1] - sh[1]) * t + nrm[1] * k * H] };
+      var p0 = T(0, .035), p1 = T(.05, .062), p2 = T(.45, .05), p3 = T(.95, .058), p4 = T(1.04, -.01), p5 = T(.95, -.072), p6 = T(.5, -.052), p7 = T(.06, -.07), p8 = T(-.04, -.025);
+      var g = ctx.createLinearGradient(sh[0] + nrm[0] * .09 * H, sh[1] + nrm[1] * .09 * H, sh[0] - nrm[0] * .09 * H, sh[1] - nrm[1] * .09 * H); g.addColorStop(0, shade(c.top, .26)); g.addColorStop(.5, c.top); g.addColorStop(1, shade(c.top, -.38));
+      ctx.fillStyle = g; ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(p8[0], p8[1]); ctx.bezierCurveTo(p0[0], p0[1], p1[0], p1[1], p1[0], p1[1]); ctx.quadraticCurveTo(p2[0], p2[1], p3[0], p3[1]); ctx.quadraticCurveTo(p4[0], p4[1], p5[0], p5[1]); ctx.quadraticCurveTo(p6[0], p6[1], p7[0], p7[1]); ctx.quadraticCurveTo(p8[0] - nrm[0] * .03 * H, p8[1] - nrm[1] * .03 * H, p8[0], p8[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+      /* waistband + zipper hint */
+      var wb = T(.93, 0); ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(T(.93, -.08)[0], T(.93, -.08)[1]); ctx.lineTo(T(.93, .075)[0], T(.93, .075)[1]); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.beginPath(); ctx.moveTo(T(.08, .06)[0], T(.08, .06)[1]); ctx.lineTo(T(.9, .05)[0], T(.9, .05)[1]); ctx.stroke();
+      /* near leg + shoe */
+      tube(hip[0], hip[1], legs[1].j[0], legs[1].j[1], .056 * H, .042 * H, c.pants); tube(legs[1].j[0], legs[1].j[1], legs[1].e[0], legs[1].e[1], .042 * H, .03 * H, c.pants); ft(legs[1].e, c.shoe);
+      /* neck + head */
+      tube(neck[0], neck[1], sh[0], sh[1], .024 * H, .03 * H, c.skin);
+      blob(hd[0], hd[1], .068 * H, .086 * H, .25, c.skin);
+      ctx.fillStyle = c.hair; ctx.beginPath(); ctx.ellipse(hd[0] - .014 * H, hd[1] - .02 * H, .07 * H, .084 * H, .2, Math.PI * .55, Math.PI * 1.95); ctx.fill();
+      ctx.fillStyle = shade(c.skin, -.38); ctx.beginPath(); ctx.moveTo(hd[0] + .058 * H, hd[1] + .004 * H); ctx.lineTo(hd[0] + .078 * H, hd[1] + .026 * H); ctx.lineTo(hd[0] + .056 * H, hd[1] + .032 * H); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(20,12,6,.8)'; ctx.beginPath(); ctx.arc(hd[0] + .036 * H, hd[1] - .008 * H, .0065 * H, 0, 7); ctx.fill();
+      /* near arm */
+      tube(sh[0], sh[1], arms[1].j[0], arms[1].j[1], .037 * H, .03 * H, c.top); tube(arms[1].j[0], arms[1].j[1], arms[1].e[0], arms[1].e[1], .03 * H, .022 * H, c.top); blob(arms[1].e[0], arms[1].e[1], .026 * H, .026 * H, 0, c.skin);
+      return { sh: sh, hip: hip, head: hd };
+    }
+    var COL_A = { top: '#EDE6D6', pants: '#2b3040', skin: '#d9a47e', hair: '#1c1410', shoe: '#E8C468' }, COL_B = { top: '#C58A2A', pants: '#232834', skin: '#b87f5a', hair: '#0f0b08', shoe: '#8a8f99' };
     function frame() {
       requestAnimationFrame(frame);
       var r = stage.getBoundingClientRect(), vh = W.innerHeight, on = r.top < vh * .6 && r.bottom > vh * .4;
       cv.classList.toggle('on', on); if (!on) return;
-      var p = clamp((vh * .5 - r.top) / Math.max(1, r.height - vh * .2), 0, 1); sp += (p - sp) * .1;
+      var p = clamp((vh * .5 - r.top) / Math.max(1, r.height - vh * .2), 0, 1); sp += (p - sp) * .09; var k = sp;
       ctx.clearRect(0, 0, w, h);
-      var wx = w - 26, gap = 66, travel = h * .8, sc = w < 150 ? 1.0 : 1.3, k = sp;
-      /* the wall: a gold line with holds that scroll past */
-      ctx.strokeStyle = 'rgba(232,196,104,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wx + 8, 0); ctx.lineTo(wx + 8, h); ctx.stroke();
-      var off = (k * travel) % gap; ctx.fillStyle = 'rgba(232,196,104,.9)';
-      for (var y = -gap; y < h + gap; y += gap) { ctx.beginPath(); ctx.arc(wx + 8, y + off, 3.2, 0, 7); ctx.fill() }
-      /* person B waits on a ledge near the bottom; the climber starts beneath and goes up and over */
-      var bY = h * .7 + k * travel * 1.05, bx = wx - 44 * sc, shB = [bx, bY - 20 * sc], hipB = [bx + 6 * sc, bY + 20 * sc];
-      var HB1 = [wx + 4, bY - 26 * sc], HB2 = [wx + 4, bY - 4 * sc], FB1 = [wx + 4, bY + 56 * sc], FB2 = [wx - 8, bY + 50 * sc];
-      if (bY < h + 120) person(shB, hipB, HB1, HB2, FB1, FB2, sc, '#E8C468', .85);
-      /* climber A */
-      var aY = h * .93 - Math.pow(k, .92) * travel * 1.04, cyc = k * (travel / gap) * 2.2, up = Math.sin(cyc * Math.PI);
-      var ax = wx - 27 * sc + Math.sin(cyc * Math.PI) * 3, shA = [ax, aY - 22 * sc], hipA = [ax + 2, aY + 20 * sc];
-      var cw = 1 - sm(.06, .26, k);   /* 1 while climbing over B */
-      var w1 = [wx + 5, aY - 30 * sc - 18 * sc * (.5 + .5 * up)], w2 = [wx + 5, aY - 30 * sc - 18 * sc * (.5 - .5 * up)];
-      var f1 = [wx + 5, aY + 52 * sc - 14 * sc * (.5 - .5 * up)], f2 = [wx + 5, aY + 52 * sc - 14 * sc * (.5 + .5 * up)];
-      /* while crossing, one foot steps on B's shoulder and one hand grips B's head */
-      var S1 = [shB[0] + 4, shB[1] - 4], S2 = [hipB[0], hipB[1] - 2], G = [shB[0] + 8, shB[1] - 26 * sc];
-      f1 = [f1[0] + (S1[0] - f1[0]) * cw, f1[1] + (S1[1] - f1[1]) * cw]; f2 = [f2[0] + (S2[0] - f2[0]) * cw, f2[1] + (S2[1] - f2[1]) * cw]; w1 = [w1[0] + (G[0] - w1[0]) * cw, w1[1] + (G[1] - w1[1]) * cw];
-      person(shA, hipA, w1, w2, f1, f2, sc, '#F5F2EA', 1);
-      if (k > .95) { ctx.fillStyle = '#E8C468'; ctx.beginPath(); ctx.moveTo(wx - 2, aY - 82 * sc); ctx.lineTo(wx - 36, aY - 72 * sc); ctx.lineTo(wx - 2, aY - 62 * sc); ctx.fill() }
+      var H = clamp(h * .24, 150, 205), wx = w - 30, gap = .2 * H, topY = h * .13;
+      /* wall slab + holds */
+      var sg = ctx.createLinearGradient(wx, 0, w, 0); sg.addColorStop(0, '#1b140b'); sg.addColorStop(1, '#0c0805'); ctx.fillStyle = sg; ctx.fillRect(wx + 4, 0, w - wx, h);
+      ctx.strokeStyle = 'rgba(232,196,104,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wx + 4, 0); ctx.lineTo(wx + 4, h); ctx.stroke();
+      for (var y = h * 1.05, j = 0; y > -20; y -= gap * .55, j++) { ctx.fillStyle = j % 3 ? 'rgba(202,162,74,.38)' : 'rgba(168,53,46,.4)'; ctx.beginPath(); ctx.ellipse(wx + 6 + (j * 37 % 9) * .6, y, 5 + (j % 3), 3.4, 0, 0, 7); ctx.fill() }
+      /* person B: braced low on the wall, watching the climber come */
+      var yB = h * .55, bsway = Math.sin(performance.now() / 900) * .8;
+      var hipB = [wx - .13 * H, yB + bsway], leanB = .17;
+      var B = person({ hip: hipB, lean: leanB, H: H * .98, col: COL_B, look: -1, hands: [[wx, yB - .52 * H], [wx, yB - .36 * H]], feet: [[wx, yB + .44 * H], [wx, yB + .52 * H]] });
+      /* person A: climbs the wall from below, steps on B's shoulder and goes over him */
+      var rg = h * .98 - topY - .2 * H, N = Math.max(6, Math.round(rg / (.22 * H))), gw = rg / N, s = k * N, aY = h - s * gw;
+      var hipA = [wx - .125 * H + Math.sin(s * 3.14) * 1.4, aY], leanA = .15 + Math.sin(s * 6.28) * .03, holds = [];
+      /* each limb holds one grip per cycle and steps to the next one in the last third; offsets keep every reach inside arm / leg length */
+      function lim(phi, off) {
+        var sl = s + phi, i = Math.floor(sl), f = sl - i, mv = f < .68 ? 0 : sm(.68, 1, f), ya = h - (i - phi) * gw + off, yb = ya - gw, y = ya + (yb - ya) * mv;
+        holds.push([wx + 2, ya], [wx + 2, yb]); return [wx - Math.sin(mv * Math.PI) * 5, y];
+      }
+      var hOff = -.5 * H, fOff = .27 * H, LH = lim(0, hOff), RH = lim(.5, hOff), RF = lim(.25, fOff), LF = lim(.75, fOff);
+      holds.forEach(function (q) { ctx.fillStyle = '#e8c468'; ctx.beginPath(); ctx.ellipse(q[0], q[1], 8, 5, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.ellipse(q[0] - 2, q[1] - 1.5, 3.2, 1.5, 0, 0, 7); ctx.fill() });
+      /* crossing B: one foot on his shoulder, the other on his back; hand on his head, then on the wall above */
+      var shB = B.sh, cw = 1 - sm(0, 1, Math.abs((aY - (yB - .58 * H)) / (.62 * H)));
+      if (cw > 0) { var fS = [shB[0] + .03 * H, shB[1] - .03 * H], fH = [B.hip[0] + .02 * H, B.hip[1] - .12 * H];
+        RF = [RF[0] + (fS[0] - RF[0]) * cw, RF[1] + (fS[1] - RF[1]) * cw]; LF = [LF[0] + (fH[0] - LF[0]) * cw, LF[1] + (fH[1] - LF[1]) * cw];
+        var hd = [B.head[0] + .02 * H, B.head[1] - .08 * H]; LH = [LH[0] + (hd[0] - LH[0]) * cw * .85, LH[1] + (hd[1] - LH[1]) * cw * .85] }
+      var A = person({ hip: hipA, lean: leanA, H: H, col: COL_A, look: 1, hands: [RH, LH], feet: [LF, RF] });
+      if (k > .94) { var fy = topY - .1 * H, ps = ctx; ps.strokeStyle = '#E8C468'; ps.lineWidth = 2.2; ps.beginPath(); ps.moveTo(wx + 4, fy + 4); ps.lineTo(wx + 4, fy - 52); ps.stroke(); ps.fillStyle = '#E8C468'; ps.beginPath(); ps.moveTo(wx + 4, fy - 52); ps.lineTo(wx - 34, fy - 42); ps.lineTo(wx + 4, fy - 32); ps.fill() }
     }
     requestAnimationFrame(frame);
   }
