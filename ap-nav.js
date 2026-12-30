@@ -117,4 +117,4 @@ an.addEventListener('click',function(e){if(e.target===an&&an.classList.contains(
 })();
 })();
 /* the living city behind every page (replaces the older per-page backdrops) */
-(function(){try{var c=document.createElement('script');c.src='city.js?v=2';c.defer=true;document.head.appendChild(c)}catch(e){}})();
+(function(){try{var c=document.createElement('script');c.src='city.js?v=3';c.defer=true;document.head.appendChild(c)}catch(e){}})();

@@ -30,12 +30,12 @@
     ".bgfx,.ambient,.aurora,.cine-bg,.pg-bg,.lux-bg{display:none!important}" +
     ".ph-bar{position:fixed;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:8px}.ph-bar button{font:600 12px system-ui,sans-serif;color:#fff;background:rgba(14,14,28,.6);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 13px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.ph-bar button[aria-pressed=true]{background:#f4f1ea;color:#111}" +
     "#ph-wipe{position:fixed;inset:0;z-index:200;pointer-events:none;background:radial-gradient(circle at 50% 60%,#1c1540,#05060d 70%);opacity:0;transition:opacity .42s}#ph-wipe.on{opacity:1}" +
-    "#ph-tour{position:relative;touch-action:pan-y;font-family:'Inter Tight','Vazirmatn',system-ui,sans-serif;color:#f6f3ff}#ph-tour .st{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px calc(104px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto}" +
-    "#ph-tour .st.first{justify-content:center;text-align:center;padding-bottom:40px}#ph-tour h1{font-size:clamp(42px,12vw,76px);line-height:1.04;margin:10px 0 16px;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(0,0,0,.7)}#ph-tour h1 em{font-style:normal;background:linear-gradient(100deg,#ffd76a,#ff7ab8 55%,#7cc7ff);-webkit-background-clip:text;background-clip:text;color:transparent}" +
-    "#ph-tour small{font:700 12px system-ui;letter-spacing:.2em;text-transform:uppercase;color:#ffd76a}#ph-tour p{opacity:.86;line-height:1.7;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.8)}" +
-    "#ph-tour .card{border-radius:24px;padding:20px;background:linear-gradient(150deg,rgba(24,22,46,.74),rgba(10,10,22,.6));border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-inline-start:3px solid var(--k);box-shadow:0 20px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(34px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}#ph-tour .st.in .card{opacity:1;transform:none}" +
-    "#ph-tour .card b{display:block;font-size:30px;margin:4px 0 8px}#ph-tour .card a,#ph-tour .skip{display:inline-block;margin-top:14px;font-weight:700;color:#111;background:var(--k,#f4f1ea);border-radius:999px;padding:10px 20px;text-decoration:none}#ph-tour .skip{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);align-self:center;margin-top:26px}" +
-    "@media(prefers-reduced-motion:reduce){#ph-tour .card{opacity:1;transform:none;transition:none}#ph-wipe{display:none}}";
+    "#ph-tour{position:relative;touch-action:pan-y}#ph-layer{position:fixed;inset:0;z-index:5;pointer-events:none;font-family:'Inter Tight','Vazirmatn',system-ui,sans-serif;color:#f6f3ff}#ph-layer .st{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px calc(84px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}#ph-layer .st.in{opacity:1;visibility:visible}#ph-layer .st.in a{pointer-events:auto}" +
+    "#ph-layer .st.first{justify-content:center;text-align:center;padding-bottom:40px;background:radial-gradient(90% 46% at 50% 48%,rgba(6,7,16,.72),rgba(6,7,16,.38) 55%,transparent 80%)}#ph-layer h1{font-size:clamp(42px,12vw,76px);line-height:1.04;margin:10px 0 16px;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(0,0,0,.7)}#ph-layer h1 em{font-style:normal;background:linear-gradient(100deg,#ffd76a,#ff7ab8 55%,#7cc7ff);-webkit-background-clip:text;background-clip:text;color:transparent}" +
+    "#ph-layer small{font:700 12px system-ui;letter-spacing:.2em;text-transform:uppercase;color:#ffd76a}#ph-layer p{opacity:.86;line-height:1.7;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.8)}" +
+    "#ph-layer .card{border-radius:24px;padding:20px;background:linear-gradient(150deg,rgba(24,22,46,.74),rgba(10,10,22,.6));border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-inline-start:3px solid var(--k);box-shadow:0 20px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(34px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}#ph-layer .st.in .card{opacity:1;transform:none}" +
+    "#ph-layer .card b{display:block;font-size:30px;margin:4px 0 8px}#ph-layer .card a,#ph-layer .skip{display:inline-block;margin-top:14px;font-weight:700;color:#111;background:var(--k,#f4f1ea);border-radius:999px;padding:10px 20px;text-decoration:none}#ph-layer .skip{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);align-self:center;margin-top:26px}" +
+    "#ph-layer .card p,#ph-layer .card a{transition:opacity .5s,max-height .6s,margin .6s,padding .6s;max-height:140px;overflow:hidden}#ph-layer .st.mini .card p,#ph-layer .st.mini .card a{opacity:0;max-height:0;margin:0;padding-top:0;padding-bottom:0}#ph-layer .st.mini .card b{font-size:21px;margin-bottom:2px}#ph-layer .prog{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:12px;overflow:hidden}#ph-layer .prog i{display:block;height:100%;width:0;background:var(--k)}@media(prefers-reduced-motion:reduce){#ph-layer .card{opacity:1;transform:none;transition:none}#ph-wipe{display:none}}";
   /* inner pages open straight onto text, so their sky is dimmed a little more */
   if (page !== "index") css += "#ph-veil{background:linear-gradient(180deg,rgba(6,7,16,.6),rgba(6,7,16,.38) 45%,rgba(6,7,16,.6))}html.ph-read #ph-veil{background:linear-gradient(180deg,rgba(6,7,16,.76),rgba(6,7,16,.8))}";
   var st = el("style"); st.textContent = css; D.head.appendChild(st);
@@ -43,22 +43,47 @@
   var reduced = W.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var COLORS = ["#ffd76a", "#ff6f91", "#66f0c2", "#c58bff", "#5cc8ff", "#ff9d5c"];
   /* worlds: 0 night city · 1 sunset sea · 2 neon street · 3 circuit city · 4 snow peaks · 5 space · 6 under the sea */
-  var KIND = [1, 0, 2, 3, 1, 0]; /* transition between tour stops: 0 dive, 1 light tunnel, 2 block wave, 3 speed ride */
+  /* length of one tour stop in screens, and the share of it spent exploring before travelling on */
+  var LEN = 3.6, STAY = .64;
   var PAGES = { features: [5, 3, 2], agent: [2, 0, 1], tools: [3, 2, 3], images: [4, 1, 0], pricing: [1, 4, 1], learn: [6, 5, 2], "how-it-works": [1, 2, 3], brand: [4, 5, 0], changelog: [5, 0, 1], compare: [3, 1, 2], legal: [4, 6, 0], story: [0, 1, 3], 404: [5, 6, 1] };
   var home = PAGES[page] || (page.indexOf("learn") === 0 ? [6, 4, 2] : [0, 1, 1]);
 
   /* ───────── page furniture ───────── */
   var cv, wipe, tour, bar, scene, ready = false;
+  var layer, panes = [], shown = -1;
   function tourHTML() {
-    var t = T[lang()], en = T.en;
-    tour.innerHTML = ""; tour.dir = lang() === "fa" ? "rtl" : "ltr";
-    var f = el("div", "st first in"); f.appendChild(el("small", null, t.kicker)); var h = el("h1"); h.innerHTML = t.h; f.appendChild(h); f.appendChild(el("p", null, t.sub)); var sk = el("a", "skip", t.skip); sk.href = "#ph-after"; f.appendChild(sk); tour.appendChild(f);
+    var t = T[lang()], en = T.en, rtl = lang() === "fa";
+    tour.innerHTML = ""; if (!layer) { layer = el("div"); layer.id = "ph-layer"; layer.setAttribute("translate", "no"); D.body.appendChild(layer) }
+    layer.innerHTML = ""; layer.dir = tour.dir = rtl ? "rtl" : "ltr"; panes = []; shown = -1;
+    var f = el("div", "st first"); f.appendChild(el("small", null, t.kicker)); var h = el("h1"); h.innerHTML = t.h; f.appendChild(h); f.appendChild(el("p", null, t.sub)); var sk = el("a", "skip", t.skip); sk.href = "#ph-after"; f.appendChild(sk); panes.push(f);
     t.s.forEach(function (s, i) {
       var sec = el("div", "st"), c = el("div", "card"); c.style.setProperty("--k", COLORS[i]);
-      var n = el("small", null, "0" + (i + 1)); n.style.color = COLORS[i]; c.appendChild(n); c.appendChild(el("b", null, s[0])); c.appendChild(el("p", null, s[1])); var a = el("a", null, t.open); a.href = en.s[i][2]; c.appendChild(a); sec.appendChild(c); tour.appendChild(sec);
+      var n = el("small", null, "0" + (i + 1)); n.style.color = COLORS[i]; c.appendChild(n); c.appendChild(el("b", null, s[0])); c.appendChild(el("p", null, s[1])); var a = el("a", null, t.open); a.href = en.s[i][2]; c.appendChild(a); var bar_ = el("i", "prog"); bar_.appendChild(el("i")); c.appendChild(bar_); sec.appendChild(c); panes.push(sec);
     });
-    if ("IntersectionObserver" in W) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("in", e.isIntersecting) }) }, { threshold: .45 }); [].forEach.call(tour.querySelectorAll(".st"), function (s) { io.observe(s) }) } else [].forEach.call(tour.querySelectorAll(".st"), function (s) { s.classList.add("in") });
+    panes.forEach(function (p) { layer.appendChild(p) });
+    tour.style.height = ((6 * LEN + LEN * STAY + 1) * 100) + "vh";
+    show();
   }
+  /* position on the tour in stops: whole part = which stop, fraction = how far through it */
+  function track() { var vh = tour.offsetHeight / (6 * LEN + LEN * STAY + 1); return clamp((W.scrollY - tour.offsetTop) / (vh * LEN), 0, 6 + STAY) }
+  function show() {
+    if (!layer) return;
+    var g = track(), i = Math.min(6, Math.floor(g)), s = g - i, past = W.scrollY > tour.offsetTop + tour.offsetHeight - innerHeight * .6;
+    var on = !past && (i === 6 || s < STAY + .04) ? i : -1;
+    if (on !== shown) { shown = on; panes.forEach(function (p, k) { p.classList.toggle("in", k === on) }) }
+    if (on >= 0) { panes[on].classList.toggle("mini", on > 0 && s > .2 && s < STAY - .08); var b = panes[on].querySelector(".prog i"); if (b) b.style.width = Math.min(100, s / STAY * 100) + "%" }
+  }
+
+  /* ───────── automatic tour: the page scrolls itself until you touch it ───────── */
+  var auto = false, autoY = 0, autoBtn, touched = false;
+  function setAuto(v) { auto = v; autoY = W.scrollY; if (autoBtn) { autoBtn.setAttribute("aria-pressed", v); autoBtn.textContent = v ? "❚❚" : "▶" } }
+  function drive(dt) {
+    if (!auto || !tour) return; if (Math.abs(W.scrollY - autoY) > innerHeight * .5) { setAuto(false); return }
+    var vh = tour.offsetHeight / (6 * LEN + LEN * STAY + 1), g = track(), travelling = g - Math.floor(g) > STAY;
+    autoY += vh * LEN * dt / (travelling ? 20 : 17); W.scrollTo({ top: autoY, behavior: "instant" });
+    if (g >= 6 + STAY - .005) setAuto(false);
+  }
+  ["touchstart", "wheel", "keydown", "mousedown"].forEach(function (n) { W.addEventListener(n, function (e) { touched = true; if (auto && !(autoBtn && autoBtn.contains(e.target))) setAuto(false) }, { passive: true }) });
   function labels() { var t = T[lang()]; if (!bar) return; bar.children[0].textContent = "♪ " + t.sound; if (bar.children[1]) bar.children[1].textContent = "⤢ " + t.tilt }
 
   /* ───────── sound: rain and a slow chord, synthesised ───────── */
@@ -89,32 +114,39 @@
 
   /* ───────── the worlds ───────── */
   var raf = 0, prev = 0, t0 = performance.now(), scale = 0, slow = 0, fast = 0, lastScroll = 0, leaving = 0, W0 = 0, H0 = 0, last = 0;
-  var from = null, to = null, x = 1, kind = 1;
-  function resize() {
+    function resize() {
     if (!scene) return; var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
     var q = scale || (scale = Math.min(W.devicePixelRatio || 1, 1.4)), k = Math.min(1, Math.sqrt(1.15e6 / (w * h * q * q)));
     scene.size(Math.round(w * q * k), Math.round(h * q * k)); W0 = w; H0 = h;
   }
-  /* where the page is: which station, and how far through it */
-  function where() {
-    if (tour) { var f = clamp((W.scrollY - tour.offsetTop) / Math.max(1, tour.offsetHeight / 7), 0, 6), i = Math.round(f); return { i: i, world: i, p: clamp(f - i + .5, 0, 1) } }
-    var m = clamp(W.scrollY / Math.max(1, H.scrollHeight - innerHeight), 0, 1), second = H.scrollHeight > innerHeight * 3 && m > .5 ? 1 : 0;
-    return { i: second, world: home[second], p: second ? (m - .5) * 2 : Math.min(1, m * 2) };
+  /* what to show for a position g: inside a stop we explore, between stops both worlds travel */
+  function between(wa, wb, y, pa, pb) { return { a: { w: wa, p: pa, j: y }, b: { w: wb, p: pb, j: y - 1 }, x: clamp((y - .22) / .56, 0, 1) } }
+  function scene_at(g) {
+    if (tour) { var i = Math.min(6, Math.floor(g)), s = g - i; if (i < 6 && s > STAY) return between(i, i + 1, (s - STAY) / (1 - STAY), 1, 0); return { a: { w: i, p: clamp(s / STAY, 0, 1), j: 0 } } }
+    if (H.scrollHeight < innerHeight * 3) return { a: { w: home[0], p: g, j: 0 } };
+    if (g < .42) return { a: { w: home[0], p: g / .42, j: 0 } }; if (g > .6) return { a: { w: home[1], p: (g - .6) / .4, j: 0 } };
+    return between(home[0], home[1], (g - .42) / .18, 1, 0);
   }
-  var idx = 0, P = [0, 0];
+  function goal() { return tour ? track() : clamp(W.scrollY / Math.max(1, H.scrollHeight - innerHeight), 0, 1) }
+  var cur = null;
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    var reading = H.classList.contains("ph-read"), min = reading && now - lastScroll > 1200 && x >= 1 ? 1000 / 20 : 1000 / 40;
+    var dt = Math.min(.1, (now - (last || now)) / 1000); last = now; drive(dt);
+    var reading = H.classList.contains("ph-read"), min = reading && now - lastScroll > 1200 ? 1000 / 20 : 1000 / 40;
     if (now - prev < min - 2) return; var gap = now - prev; prev = now;
-    var at = where(), sec = (now - t0) / 1000;
-    if (to == null) { from = to = at.world; idx = at.i; x = 1; P = [at.p, at.p] }
-    if (at.world !== to && x >= 1) { kind = tour ? KIND[Math.min(idx, at.i) % 6] : home[2]; from = to; to = at.world; idx = at.i; P = [P[1], at.p]; x = reduced ? 1 : 0 }
-    if (x < 1) x = Math.min(1, x + Math.min(gap, 100) / (at.world !== to ? 600 : 1500));
-    if (at.world === to) P[1] += (at.p - P[1]) * .15;
+    var sec = (now - t0) / 1000, g = goal(), step = Math.min(gap, 100) / 1000;
+    /* follow the finger smoothly, with a speed limit so a fast swipe still flies rather than jumps */
+    if (cur == null || reduced || Math.abs(g - cur) > (tour ? 2.2 : .7)) cur = g;
+    else {
+      /* the flight between two worlds never rushes, however fast the swipe */
+      var lim = step * (tour ? (cur - Math.floor(cur) > STAY ? .13 : .28) : .14);
+      cur += clamp((g - cur) * Math.min(1, step * 3.5), -lim, lim);
+    }
+    var v = scene_at(cur); if (tour) show();
     look.dx *= drag ? 1 : .96; look.dy *= drag ? 1 : .96;
     var view = [look.dx + look.tx * .45, clamp(look.dy + look.ty * .3, -.5, .5)];
     leaving = leaving > 0 ? Math.min(1, leaving + gap / 400) : 0;
-    try { scene.render(x < 1 ? from : to, to, x < 1 ? x : 1, kind, sec % 600, P[0], P[1], view, Math.min(1, sec / 1.4) * (1 - leaving)) }
+    try { scene.render(v.a, v.b || null, v.x || 0, sec % 600, view, Math.min(1, sec / 1.4) * (1 - leaving)) }
     catch (e) { fail(e); return }
     /* keep it smooth: trade sharpness for speed on slower phones, take it back when there is room */
     if (sec > 3) {
@@ -127,9 +159,9 @@
   function fail(e) { C.error = String(e); if (W.console) console.warn("city:", e); pause(); ready = false; cv.classList.remove("on") }
   function start() {
     try {
-      scene = W.PHR_WORLDS(cv); ready = true; resize(); scene.warm(where().world); C.scene = scene; play(); setTimeout(function () { cv.classList.add("on") }, 60);
+      scene = W.PHR_WORLDS(cv); ready = true; resize(); scene.warm(tour ? 0 : home[0]); C.scene = scene; play(); setTimeout(function () { cv.classList.add("on") }, 60);
       /* build the neighbouring worlds ahead of time so transitions never stall */
-      var list = tour ? [1, 2, 3, 4, 5, 6] : [home[1]];
+      var list = tour ? [1, 2, 3, 4, 5, 6] : [home[1]]; if (tour && !reduced) setTimeout(function () { if (!touched && W.scrollY < 20) setAuto(true) }, 7000);
       setTimeout(function next() { if (!ready || !list.length) return; try { scene.warm(list.shift()) } catch (e) { fail(e); return } setTimeout(next, 700) }, 1800);
     } catch (e) { fail(e) }
   }
@@ -142,10 +174,11 @@
     bar = el("div", "ph-bar"); bar.setAttribute("translate", "no");
     var b1 = el("button"); b1.type = "button"; b1.setAttribute("aria-pressed", "false"); b1.onclick = function () { var on = b1.getAttribute("aria-pressed") !== "true"; b1.setAttribute("aria-pressed", on); sound(on) }; bar.appendChild(b1);
     if (W.DeviceOrientationEvent && W.matchMedia && matchMedia("(pointer: coarse)").matches) { var b2 = el("button"); b2.type = "button"; b2.setAttribute("aria-pressed", "false"); b2.onclick = function () { tilt(b2) }; bar.appendChild(b2) }
+    if (tour && !reduced) { autoBtn = el("button", null, "▶"); autoBtn.type = "button"; autoBtn.setAttribute("aria-label", "Auto tour"); autoBtn.setAttribute("aria-pressed", "false"); autoBtn.onclick = function () { touched = true; setAuto(!auto) }; bar.appendChild(autoBtn) }
     D.body.appendChild(bar); labels();
     new MutationObserver(function () { labels(); if (tour && tour.dir !== (lang() === "fa" ? "rtl" : "ltr") || tour && C.lang !== lang()) { C.lang = lang(); tourHTML() } }).observe(H, { attributes: true, attributeFilter: ["lang", "dir"] });
     C.lang = lang();
-    function onScroll() { lastScroll = performance.now(); H.classList.toggle("ph-read", tour ? W.scrollY > tour.offsetTop + tour.offsetHeight - innerHeight * .5 : W.scrollY > innerHeight * .75) }
+    function onScroll() { lastScroll = performance.now(); if (tour) show(); H.classList.toggle("ph-read", tour ? W.scrollY > tour.offsetTop + tour.offsetHeight - innerHeight * .5 : W.scrollY > innerHeight * .75) }
     W.addEventListener("scroll", onScroll, { passive: true }); onScroll();
     W.addEventListener("resize", function () { if (scene && (Math.abs(cv.clientWidth - W0) > 4 || Math.abs(cv.clientHeight - H0) > 90)) resize() });
     D.addEventListener("visibilitychange", function () { if (D.hidden) { pause(); if (ac) ac.suspend() } else { play(); var b = bar.children[0]; if (ac && b.getAttribute("aria-pressed") === "true") ac.resume() } });
@@ -157,7 +190,7 @@
       e.preventDefault(); wipe.classList.add("on"); leaving = .01; setTimeout(function () { location.href = a.href }, 430);
     });
     W.addEventListener("pageshow", function (e) { if (e.persisted) { wipe.classList.remove("on"); leaving = 0 } });
-    if (W.PHR_WORLDS) start(); else { var s = D.createElement("script"); s.src = "worlds.js?v=1"; s.onload = start; D.head.appendChild(s) }
+    if (W.PHR_WORLDS) start(); else { var s = D.createElement("script"); s.src = "worlds.js?v=2"; s.onload = start; D.head.appendChild(s) }
   }
   if (D.body) boot(); else D.addEventListener("DOMContentLoaded", boot);
 })();
