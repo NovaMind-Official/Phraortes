@@ -44,7 +44,7 @@
   var COLORS = ["#ffd76a", "#ff6f91", "#66f0c2", "#c58bff", "#5cc8ff", "#ff9d5c"];
   /* worlds: 0 night city · 1 sunset sea · 2 neon street · 3 circuit city · 4 snow peaks · 5 space · 6 under the sea */
   /* length of one tour stop in screens, and the share of it spent exploring before travelling on */
-  var LEN = 3.6, STAY = .64;
+  var LEN = 7, STAY = .78;
   var PAGES = { features: [5, 3, 2], agent: [2, 0, 1], tools: [3, 2, 3], images: [4, 1, 0], pricing: [1, 4, 1], learn: [6, 5, 2], "how-it-works": [1, 2, 3], brand: [4, 5, 0], changelog: [5, 0, 1], compare: [3, 1, 2], legal: [4, 6, 0], story: [0, 1, 3], 404: [5, 6, 1] };
   var home = PAGES[page] || (page.indexOf("learn") === 0 ? [6, 4, 2] : [0, 1, 1]);
 
@@ -80,7 +80,8 @@
   function drive(dt) {
     if (!auto || !tour) return; if (Math.abs(W.scrollY - autoY) > innerHeight * .5) { setAuto(false); return }
     var vh = tour.offsetHeight / (6 * LEN + LEN * STAY + 1), g = track(), travelling = g - Math.floor(g) > STAY;
-    autoY += vh * LEN * dt / (travelling ? 20 : 17); W.scrollTo({ top: autoY, behavior: "instant" });
+    /* about 34 s inside a world and 9 s flying to the next */
+    autoY += vh * LEN * dt * (travelling ? (1 - STAY) / 9 : STAY / 34); W.scrollTo({ top: autoY, behavior: "instant" });
     if (g >= 6 + STAY - .005) setAuto(false);
   }
   ["touchstart", "wheel", "keydown", "mousedown"].forEach(function (n) { W.addEventListener(n, function (e) { touched = true; if (auto && !(autoBtn && autoBtn.contains(e.target))) setAuto(false) }, { passive: true }) });
@@ -139,7 +140,7 @@
     if (cur == null || reduced || Math.abs(g - cur) > (tour ? 2.2 : .7)) cur = g;
     else {
       /* the flight between two worlds never rushes, however fast the swipe */
-      var lim = step * (tour ? (cur - Math.floor(cur) > STAY ? .13 : .28) : .14);
+      var lim = step * (tour ? (cur - Math.floor(cur) > STAY ? .07 : .14) : .09);
       cur += clamp((g - cur) * Math.min(1, step * 3.5), -lim, lim);
     }
     var v = scene_at(cur); if (tour) show();
@@ -190,7 +191,7 @@
       e.preventDefault(); wipe.classList.add("on"); leaving = .01; setTimeout(function () { location.href = a.href }, 430);
     });
     W.addEventListener("pageshow", function (e) { if (e.persisted) { wipe.classList.remove("on"); leaving = 0 } });
-    if (W.PHR_WORLDS) start(); else { var s = D.createElement("script"); s.src = "worlds.js?v=2"; s.onload = start; D.head.appendChild(s) }
+    if (W.PHR_WORLDS) start(); else { var s = D.createElement("script"); s.src = "worlds.js?v=3"; s.onload = start; D.head.appendChild(s) }
   }
   if (D.body) boot(); else D.addEventListener("DOMContentLoaded", boot);
 })();
